@@ -1,0 +1,24 @@
+TOTTHO v0.1.5 — DATA-PRESERVING PATCH
+
+এই ZIP নতুন সাইট/নতুন Database নয়। বর্তমান TOTTHO project root-এ code patch হিসেবে ব্যবহার করুন।
+
+গুরুত্বপূর্ণ পরিবর্তন:
+- Windows-এ database, Admin URL, secret key, uploads এবং storage এখন %LOCALAPPDATA%\TOTTHO\data-তে রাখা হয়।
+- প্রথমবার চালু হলে পুরোনো project-এর instance/ ফোল্ডার থেকে শুধু অনুপস্থিত ফাইল একবার কপি হয়। .legacy_instance_migrated marker-এর পরে পুরোনো ফোল্ডার থেকে আর কপি হয় না।
+- নতুন patch ZIP-এ instance/, .env, .venv বা user content নেই।
+- Admin URL rotate endpoint বন্ধ; মূল Owner Gmail ছাড়া অন্য Admin role-এর API request-ও 403 পায়।
+- Owner Gmail পরিবর্তনে current password + নতুন Gmail OTP লাগে; শুধু @gmail.com গ্রহণ করা হয়।
+- অতিরিক্ত Security Field hash করে রাখা হয় এবং Main Admin login-এ যাচাই হয়।
+- Staff page ও API দুই স্তরেই page-scoped; শুধু assigned কাজের endpoint অনুমোদিত।
+- Contact Inbox/Reply, deleted-account email allow/block, separate subcategory and username suggestion workflows যুক্ত।
+- Login ও Signup-এ Google/Facebook OAuth entry point থাকে।
+
+নোট:
+- SMTP সেটিংস সঠিক না হলে OTP, deleted-account notification এবং Contact Reply email পাঠানো যাবে না।
+- Google/Facebook OAuth-র জন্য provider console-এ সঠিক callback URI/configuration প্রয়োজন।
+- ZIP apply করার আগে database/instance এবং .env-এর backup নিন। পুরোনো instance/ বা .env মুছবেন না।
+
+v0.1.5.1 launcher correction:
+- The patch launchers now check for both run.py and requirements.txt before creating a virtual environment or installing packages.
+- When started from the extracted patch folder, setup/start stop with instructions instead of failing with a missing requirements.txt error.
+- Follow START_HERE_BN.txt and merge into the existing complete project root first.

@@ -1,0 +1,7 @@
+TOTTHO v0.1.3.1-এর জন্য বর্তমান QA ও ব্যবহার নির্দেশনা README.md এবং RELEASE_NOTES_v0.1.3.1_BN.txt-এ রাখা হয়েছে। পুরোনো v0.1.1-এর নির্দেশনাগুলো এই Build-এর জন্য প্রযোজ্য নয়।
+
+
+v0.1.4.3: Admin URL ও 404 Error Page Fix
+- Base Template-এ data/page fallback যোগ।
+- Admin bootstrap-এ mapped IPv4 loopback support।
+- 404 ও Admin bootstrap regression test যোগ।

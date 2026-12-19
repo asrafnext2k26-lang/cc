@@ -1,0 +1,31 @@
+TOTTHO v0.1.3.1 — Owner Control & Creator Studio
+
+এই Build-এ বাস্তবায়িত ও সংশোধিত বিষয়:
+- Admin user management: অন্য সব account-এর role, profile, email, username, status ও password update; block/suspend/reactivate এবং reversible soft-delete। বর্তমান Admin নিজের account থেকে নিজেকে lock/demote করতে পারবেন না।
+- Article, video, category/subcategory, tag, comment, report, media এবং static page management API ও UI handlers।
+- Admin identity সাধারণ public Creator/Reader profile-এ দেখানো হয় না; Admin-এর নিজস্ব account editor আলাদা।
+- Admin configuration: SMTP, OTP policy, upload limit, Google/Facebook OAuth credentials, custom/named API secrets, session options এবং app secret rotation। Stored secrets encrypted; saved values আবার UI-তে reveal করা হয় না।
+- Google ও Facebook one-click login controls এবং OAuth start/callback routes। Provider console configuration, redirect URI/domain allowlist এবং valid credentials আলাদাভাবে দরকার।
+- Footer social links, footer columns এবং copyright text Admin থেকে edit।
+- Media Gallery-তে logo/banner upload ও site branding নির্বাচন; member/creator/admin avatar ও cover upload।
+- Creator Studio আলাদা workspace; article/video publishing tools, inline image upload/paste, paragraph insertion, analytics range/type controls and chart.
+- Analytics range: 1 hour (5-minute buckets), 24 hours (hour buckets), 7/30 days (day buckets), 90/365 days (weekly buckets); selected-range graph events গণনা করে।
+- Homepage category ticker-এ শুধু top-level category; continuous off-screen movement; subcategory বাদ।
+- Profile-এ @username, bio, avatar ও cover/banner; mobile user/creator bottom navigation বজায় থাকে।
+- Demo category ও sample article/user seed বন্ধ; legacy known demo rows পরিষ্কার করার seed migration আছে।
+- Public static pages-এর Published/Draft state সম্মান করা হয়।
+- Previous Jinja items lookup, missing frontend initializers এবং route/template issues fixed.
+
+প্রথমবার Admin setup:
+- প্রথম boot-এ Terminal-এ generated long random Admin URL দেখাবে। URL localhost-এ খুলে one-time setup form-এ Admin name, @username, email ও password তৈরি করুন। এটি public user account নয়।
+- এরপর Admin URL-তে authenticated Admin login লাগবে। Long URL নিজে authentication নয়; এটি গোপন রাখুন, strong password ব্যবহার করুন, production-এ HTTPS/firewall দিন।
+- Admin URL regenerate করলে server restart লাগবে। App secret rotate করলে পুরনো session cookie invalid হতে পারে; server restart করা উচিত।
+
+বাহ্যিক integration সীমাবদ্ধতা:
+- Google/Meta Developer Console-এ OAuth app বানিয়ে সঠিক callback ও allowed domain সেট না করা পর্যন্ত one-click login সম্পূর্ণ কাজ করবে না।
+- API Secrets vault credential সংরক্ষণ করে; কোনো নতুন provider feature স্বয়ংক্রিয়ভাবে তৈরি করে না। যে integration module programmed আছে, শুধু সেটিই credential ব্যবহার করবে।
+- DNS, domain, TLS, reverse proxy, OS services ও hosting panel environment override পুরোপুরি Flask Admin থেকে নিয়ন্ত্রণ করা যায় না।
+- Account delete এখানে reversible soft-delete; login বন্ধ ও sessions revoke হয়। স্থায়ী erasure আলাদা retention/cascade workflow চায়।
+
+QA:
+- Project static check, Python syntax parse, SQLite schema, Jinja templates, local asset checks, page route map ও Node JavaScript syntax check চালানো হয়েছে। Build container-এ Flask dependency/network access না থাকায় live Flask browser/request test করা যায়নি। প্রথমে Windows-এ setup.bat চালিয়ে local runtime test করুন।

@@ -1,0 +1,21 @@
+TOTTHO v0.1.4.1 — Windows Setup Encoding Fix
+
+v0.1.4-এর Setup চালানোর সময় scripts/setup.ps1-এ বাংলা টেক্সট ভুল Encoding-এ থাকার কারণে Windows PowerShell ParserError হচ্ছিল। এই Build-এ সেই সমস্যা সংশোধন করা হয়েছে।
+
+পরিবর্তন:
+- scripts/setup.ps1 সম্পূর্ণ ASCII text-এ পুনরায় লেখা হয়েছে; PowerShell Parser-এর জন্য বাংলা Encoding আর প্রয়োজন নেই।
+- setup.bat এবং setup_windows.bat-এর error/success message ASCII English করা হয়েছে, যাতে CMD-তে mojibake না হয়।
+- Python 3.11, 3.12, 3.13 শনাক্তকরণে py launcher, python command এবং সাধারণ Program Files / LocalAppData installation path পরীক্ষা করা হয়।
+- pip upgrade আলাদা বাধ্যতামূলক ধাপ থেকে সরানো হয়েছে; সরাসরি requirements.txt ইনস্টল করা হয়।
+- পূর্বের v0.1.4 application files ও feature structure অপরিবর্তিত রাখা হয়েছে।
+
+চালানোর নিয়ম:
+1. ZIP Extract করুন।
+2. TOTTHO_v0.1.4.1 ফোল্ডারের ভিতরে PowerShell বা CMD খুলুন।
+3. .\\setup.bat চালান।
+4. Setup সফল হলে .\\start.bat চালান।
+
+যাচাই:
+- Project validation: PASS
+- ZIP integrity: PASS
+- PowerShell Setup script: ASCII-only source; এই Build পরিবেশে Windows PowerShell runtime উপলভ্য না থাকায় Windows-এ সরাসরি execute test করা যায়নি।

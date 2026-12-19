@@ -1,0 +1,16 @@
+TOTTHO v0.1.4.2 - START HERE
+
+FIRST RUN:
+1. Open this extracted folder in VS Code.
+2. Run .\setup.bat in the VS Code terminal.
+3. When setup has completed, run .\start.bat.
+4. The server terminal prints a private Admin Control URL. Open that URL on localhost.
+5. Create the first Admin account in the one-time setup form.
+6. Keep the private Admin URL safe. Admin login is required after setup.
+
+Website: http://127.0.0.1:5000
+Database: instance\tottho.db
+Admin route file: instance\admin_route.txt
+Stop the server: press CTRL+C in the start window.
+
+If start.bat says the virtual environment is missing, run setup.bat again.

@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="workspace-page-heading"><span class="eyebrow">LIMITED STAFF ACCESS</span><h1>আপনার নির্ধারিত কাজ</h1><p>Admin যে পেজগুলোতে অনুমতি দিয়েছেন, শুধু সেগুলোই এখানে দেখা যাবে। অন্য পেজের লিংক সরাসরি খুললেও সার্ভার অনুমতি না থাকলে প্রবেশ বন্ধ করবে।</p></section>
+<div class="staff-dashboard-grid">{% for item in pages %}<a class="staff-dashboard-card" href="{{ item.path|replace('<int:user_id>', '1')|replace('<slug>', 'technology')|replace('<username>', 'staff') }}"><span class="eyebrow">ASSIGNED PAGE</span><strong>{{ item.bn }}</strong><small>{{ item.en }}</small><span class="staff-open-link">পেজ খুলুন →</span></a>{% else %}<div class="surface-card empty-state">আপনাকে এখনো কোনো পেজের Access দেওয়া হয়নি। Admin-এর সঙ্গে যোগাযোগ করুন।</div>{% endfor %}</div>
+{% endblock %}

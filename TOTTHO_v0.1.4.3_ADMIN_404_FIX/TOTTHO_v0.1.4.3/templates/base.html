@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="{{ current_language if current_language in ['bn', 'en'] else 'bn' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <meta name="theme-color" content="#05080f">
+  <meta name="description" content="TOTTHO — বাংলা Article Publishing & Reading Platform">
+  <title>{% if page %}{{ page.bn }} | {% endif %}TOTTHO — তথ্য</title>
+  <link rel="icon" type="image/webp" href="{{ url_for('static', filename='image/favicon.png') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+</head>
+<body data-page-id="{{ page.id if page else 0 }}" data-page-group="{{ page.group if page else 'public' }}" data-admin-base-path="{{ admin_base_path }}" data-is-staff="{{ 1 if current_user and 'staff' in current_user.roles else 0 }}">
+  {% if page and page.group in ['user', 'creator', 'admin'] %}
+    <div class="workspace-shell {% if page.group == 'admin' %}admin-shell{% elif page.group == 'creator' %}creator-shell{% else %}user-shell{% endif %}">
+      <aside class="workspace-sidebar" id="workspaceSidebar" aria-label="প্যানেল নেভিগেশন">
+        <div class="sidebar-brand">
+          <a href="/" aria-label="TOTTHO Home"><img src="{{ data.site_logo_url if data and data.site_logo_url else url_for('static', filename='image/logo-horizontal.png') }}" alt="TOTTHO" class="sidebar-logo"></a>
+          <button class="icon-button sidebar-close" type="button" data-close-drawer aria-label="মেনু বন্ধ">×</button>
+        </div>
+        <div class="sidebar-caption">{% if 'staff' in (current_user.roles if current_user else []) %}TOTTHO STAFF WORKSPACE{% elif page.group == 'admin' %}ADMIN CONTROL CENTER{% elif page.group == 'creator' %}CREATOR STUDIO{% else %}MY TOTTHO{% endif %}</div>
+        {% if page.group == 'admin' and 'staff' in (current_user.roles if current_user else []) %}
+          <div class="sidebar-group"><div class="sidebar-group-title">আপনার নির্ধারিত পেজ</div>
+            {% for p in page_map %}<a class="sidebar-link {% if p.id == page.id %}active{% endif %}" href="{{ p.path|replace('<int:user_id>', '1')|replace('<slug>', 'technology')|replace('<username>', (current_user.username if current_user else 'staff') or 'staff') }}"><span class="nav-dot"></span><span>{{ p.bn }}</span></a>{% else %}<p class="muted">কোনো পেজের Access দেওয়া হয়নি।</p>{% endfor %}
+          </div>
+        {% elif page.group == 'admin' %}
+          {% set sections = [
+            ('Overview', [47,48,49,50,51]),
+            ('Users', [52,53,54,55,90]),
+            ('Content', [56,57,58,59,60,61,62]),
+            ('Categories & Tags', [63,64,65,92]),
+            ('Website Design', [66,67,68,69,70]),
+            ('Media', [71]),
+            ('SEO & Search', [72,73,74,75,76,77]),
+            ('Integrations', [78,79,80,81]),
+            ('Settings & Security', [82,83,84,85,86]),
+            ('Support', [91]),
+            ('Delegated Access', [93]),
+            ('My Account', [87,89]),
+            ('Admin Security', [88])
+          ] %}
+          {% for section, ids in sections %}
+            <div class="sidebar-group">
+              <div class="sidebar-group-title">{{ section }}</div>
+              {% for p in page_map if p.id in ids %}
+                <a class="sidebar-link {% if p.id == page.id %}active{% endif %}" href="{{ p.path|replace('<int:user_id>', '1')|replace('<slug>', 'technology')|replace('<username>', (current_user.username if current_user else 'owner') or 'owner') }}">
+                  <span class="nav-dot"></span><span>{{ p.bn }}</span>
+                </a>
+              {% endfor %}
+            </div>
+          {% endfor %}
+        {% elif page.group == 'creator' %}
+          {% for p in page_map if p.group == 'creator' %}
+            <a class="sidebar-link {% if p.id == page.id %}active{% endif %}" href="{{ p.path }}"><span class="nav-dot"></span><span>{{ p.bn }}</span></a>
+          {% endfor %}
+        {% else %}
+          {% for p in page_map if p.group == 'user' %}
+            <a class="sidebar-link {% if p.id == page.id %}active{% endif %}" href="{{ p.path }}"><span class="nav-dot"></span><span>{{ p.bn }}</span></a>
+          {% endfor %}
+          <a class="sidebar-link" href="/creator/dashboard"><span class="nav-dot"></span><span>ক্রিয়েটর স্টুডিও</span></a>
+        {% endif %}
+        <div class="sidebar-bottom">
+          <a class="sidebar-link" href="/"><span class="nav-dot"></span><span>ওয়েবসাইট দেখুন</span></a>
+          <button class="sidebar-link logout-button" type="button" data-logout><span class="nav-dot"></span><span>লগআউট</span></button>
+        </div>
+      </aside>
+      <div class="sidebar-backdrop" data-close-drawer></div>
+      <div class="workspace-main">
+        <header class="workspace-topbar">
+          <button class="icon-button menu-toggle" type="button" data-open-drawer aria-label="মেনু খুলুন">☰</button>
+          <div class="topbar-title">
+            <span class="eyebrow">{% if page.group == 'admin' %}TOTTHO ADMIN{% elif page.group == 'creator' %}TOTTHO CREATOR{% else %}TOTTHO ACCOUNT{% endif %}</span>
+            <strong>{{ page.bn }}</strong>
+          </div>
+          <div class="topbar-actions">
+            <label class="language-switch-wrap"><span>ভাষা</span><select data-language-switch aria-label="ভাষা নির্বাচন"><option value="bn" {% if current_language == 'bn' %}selected{% endif %}>বাংলা</option><option value="en" {% if current_language == 'en' %}selected{% endif %}>English</option></select></label>
+            <a class="text-link" href="/">সাইট দেখুন ↗</a>
+            <span class="user-chip"><span class="avatar-mini">{{ (current_user.display_name or 'T')[:1] if current_user else 'T' }}</span><span>{{ (current_user.display_name or current_user.email) if current_user else 'প্রাথমিক সেটআপ' }}</span></span>
+          </div>
+        </header>
+        <main class="workspace-content">
+          {% block content %}{% endblock %}
+        </main>
+        {% if page.group == 'user' %}
+        <nav class="mobile-bottom-nav workspace-mobile-bottom-nav" aria-label="মোবাইল নেভিগেশন">
+          <a href="/" class="{% if page.id == 1 %}active{% endif %}"><span>⌂</span><small>হোম</small></a>
+          <a href="/topics" class="{% if page.id == 2 %}active{% endif %}"><span>▦</span><small>বিষয়</small></a>
+          <a href="/search"><span>⌕</span><small>সার্চ</small></a>
+          <a href="/videos"><span>▷</span><small>ভিডিও</small></a>
+          <a href="/me" class="{% if page.group == 'user' %}active{% endif %}"><span>◉</span><small>প্রোফাইল</small></a>
+        </nav>
+        {% elif page.group == 'creator' %}
+        <nav class="mobile-bottom-nav workspace-mobile-bottom-nav" aria-label="Creator navigation">
+          <a href="/creator/dashboard"><span>⌂</span><small>স্টুডিও</small></a>
+          <a href="/creator/articles"><span>▤</span><small>লেখা</small></a>
+          <a href="/creator/article-editor"><span>＋</span><small>লিখুন</small></a>
+          <a href="/creator/videos"><span>▷</span><small>ভিডিও</small></a>
+          <a href="/me"><span>◉</span><small>প্রোফাইল</small></a>
+        </nav>
+        {% endif %}
+      </div>
+    </div>
+  {% else %}
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand-link" href="/" aria-label="TOTTHO Home"><img class="brand-logo" src="{{ data.site_logo_url if data and data.site_logo_url else url_for('static', filename='image/logo-horizontal.png') }}" alt="TOTTHO"></a>
+        <nav class="desktop-nav" aria-label="প্রধান মেনু">
+          {% for item in (data.get('nav_items') or []) %}
+            <a href="{{ item.target_value }}" class="{% if active_path == item.target_value %}active{% endif %}">{{ item.label }}</a>
+          {% else %}
+            <a href="/" class="{% if active_path == '/' %}active{% endif %}">হোম</a>
+            <a href="/topics">বিষয়সমূহ</a><a href="/popular">জনপ্রিয়</a><a href="/free">ফ্রি</a><a href="/videos">ভিডিও</a>
+          {% endfor %}
+        </nav>
+        <div class="header-actions">
+          <label class="language-switch-wrap"><span>ভাষা</span><select data-language-switch aria-label="ভাষা নির্বাচন"><option value="bn" {% if current_language == 'bn' %}selected{% endif %}>বাংলা</option><option value="en" {% if current_language == 'en' %}selected{% endif %}>English</option></select></label>
+          <form class="header-search" action="/search" method="get" role="search">
+            <span aria-hidden="true">⌕</span><input type="search" name="q" placeholder="খুঁজুন..." aria-label="সার্চ" value="{{ request.args.get('q','') }}">
+          </form>
+          {% if current_user %}
+            <div class="profile-menu-wrap">
+              <button class="profile-trigger" type="button" data-profile-menu aria-expanded="false"><span class="avatar-mini">{{ (current_user.display_name or 'T')[:1] if current_user else 'T' }}</span><span class="profile-trigger-name">{{ current_user.display_name or 'প্রোফাইল' }}</span><span>⌄</span></button>
+              <div class="profile-dropdown" data-profile-dropdown>
+                <a href="/me">আমার প্রোফাইল</a><a href="/creator/dashboard">ক্রিয়েটর স্টুডিও</a><a href="/me/history">পড়ার ইতিহাস</a><a href="/me/saved">সেভ করা লেখা</a>
+                {% if 'admin' in current_user.roles %}<a href="{{ admin_base_path }}">অ্যাডমিন প্যানেল</a>{% elif 'staff' in current_user.roles %}<a href="/staff">Staff Workspace</a>{% endif %}
+                <button type="button" data-logout>লগআউট</button>
+              </div>
+            </div>
+          {% else %}
+            <a class="button button-ghost button-small" href="/login">লগইন</a>
+            <a class="button button-primary button-small" href="/signup">সাইন আপ</a>
+          {% endif %}
+          <button class="icon-button public-menu-toggle" type="button" data-open-drawer aria-label="মেনু খুলুন">☰</button>
+        </div>
+      </div>
+    </header>
+    <div class="public-mobile-drawer" id="publicMobileDrawer">
+      <div class="drawer-head"><img src="{{ data.site_logo_url if data and data.site_logo_url else url_for('static', filename='image/logo-horizontal.png') }}" alt="TOTTHO"><button class="icon-button" type="button" data-close-drawer>×</button></div>
+      <a href="/">হোম</a><a href="/topics">বিষয়সমূহ</a><a href="/popular">জনপ্রিয়</a><a href="/free">ফ্রি</a><a href="/videos">ভিডিও</a><a href="/search">সার্চ</a>
+      {% if current_user %}<a href="/me">আমার প্রোফাইল</a><a href="/creator/dashboard">ক্রিয়েটর স্টুডিও</a>{% if 'staff' in current_user.roles %}<a href="/staff">Staff Workspace</a>{% endif %}{% else %}<a href="/login">লগইন</a><a href="/signup">সাইন আপ</a>{% endif %}
+    </div>
+    <main class="public-main">
+      {{ self.content() }}
+    </main>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand"><img src="{{ data.site_logo_url if data and data.site_logo_url else url_for('static', filename='image/logo-horizontal.png') }}" alt="TOTTHO"><p>জানুন, পড়ুন, শেয়ার করুন।</p></div>
+        {% for section in (data.get('footer_sections') or []) %}
+          <div class="footer-column"><h3>{{ section.title }}</h3>{% for item in section['items'] %}<a href="{{ item.target_url }}">{{ item.label }}</a>{% endfor %}</div>
+        {% endfor %}
+      </div>
+      {% if data.get('footer_social_links') %}<div class="footer-social-links">{% for social in (data.get('footer_social_links') or []) %}<a href="{{ social.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ social.label }}" title="{{ social.label }}"><img src="{{ social.icon_url }}" alt="" loading="lazy"><span>{{ social.label }}</span></a>{% endfor %}</div>{% endif %}
+      <div class="footer-bottom">{{ data.copyright_text or '© 2026 TOTTHO তথ্য। সর্বস্বত্ব সংরক্ষিত।' }}</div>
+    </footer>
+    <nav class="mobile-bottom-nav" aria-label="মোবাইল নেভিগেশন">
+      <a href="/" class="{% if page and page.id == 1 %}active{% endif %}"><span>⌂</span><small>হোম</small></a>
+      <a href="/topics" class="{% if page and page.id == 2 %}active{% endif %}"><span>▦</span><small>বিষয়</small></a>
+      <a href="/search" class="{% if page and page.id == 4 %}active{% endif %}"><span>⌕</span><small>সার্চ</small></a>
+      <a href="/videos" class="{% if page and page.id in [7,9] %}active{% endif %}"><span>▷</span><small>ভিডিও</small></a>
+      <a href="{% if current_user %}/me{% else %}/login{% endif %}" class="{% if page and page.group == 'user' %}active{% endif %}"><span>◉</span><small>প্রোফাইল</small></a>
+    </nav>
+  {% endif %}
+  <div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <div class="modal-backdrop" id="globalModal" hidden><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><h2 id="modalTitle">নিশ্চিত করুন</h2><button class="icon-button" type="button" data-close-modal>×</button></div><div id="modalBody"></div><div class="modal-actions"><button class="button button-ghost" type="button" data-close-modal>বাতিল</button><button class="button button-danger" type="button" id="modalConfirm">নিশ্চিত</button></div></div></div>
+  <div class="image-crop-overlay" id="imageCropModal" hidden>
+    <section class="image-crop-dialog" role="dialog" aria-modal="true" aria-labelledby="imageCropTitle">
+      <div class="image-crop-heading"><div><span class="eyebrow">IMAGE EDITOR</span><h2 id="imageCropTitle">ছবি ক্রপ করুন</h2></div><button class="icon-button" type="button" data-crop-cancel aria-label="বন্ধ করুন">×</button></div>
+      <p class="muted">ছবিটি টেনে সরান, জুম করুন বা ঘুরিয়ে আপনার প্রয়োজনীয় অংশ ঠিক করুন।</p>
+      <div class="image-crop-stage"><canvas id="imageCropCanvas" width="900" height="500"></canvas></div>
+      <div class="image-crop-tools"><label>Crop Ratio<select id="imageCropRatio"><option value="auto">স্বয়ংক্রিয়</option><option value="1">1 : 1</option><option value="4">4 : 1</option><option value="3.2">16 : 5</option><option value="1.7777778">16 : 9</option></select></label><label class="crop-zoom-label">Zoom <input id="imageCropZoom" type="range" min="1" max="4" step="0.05" value="1"></label><button type="button" class="button button-ghost" data-crop-rotate-left>↶ Rotate</button><button type="button" class="button button-ghost" data-crop-rotate-right>Rotate ↷</button></div>
+      <div class="image-crop-actions"><button type="button" class="button button-ghost" data-crop-cancel>বাতিল</button><button type="button" class="button button-primary" data-crop-apply>ক্রপ করে আপলোড</button></div>
+    </section>
+  </div>
+  <div class="language-first-overlay" data-language-first {% if language_chosen %}hidden{% endif %}>
+    <section class="language-first-card" role="dialog" aria-modal="true" aria-labelledby="language-first-title">
+      <div class="language-brand-mark">TOTTHO</div><h2 id="language-first-title">আপনি কোন ভাষায় পড়তে চান?</h2><p>আপনার পছন্দ সংরক্ষিত থাকবে।</p>
+      <div class="language-first-actions"><button type="button" class="button button-primary" data-set-language="bn">বাংলা</button><button type="button" class="button button-ghost" data-set-language="en">English</button></div>
+    </section>
+  </div>
+</body>
+</html>

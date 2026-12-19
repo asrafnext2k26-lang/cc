@@ -1,0 +1,94 @@
+Page ID,Group,বাংলা পেজের নাম,Template Name,Module,Canonical Route,Dynamic Parameter Example
+1,public,হোমপেজ,Home,Public CMS / Discovery,/,/
+2,public,বিষয়সমূহ,Topics,Taxonomy,/topics,/topics
+3,public,ক্যাটাগরি ডিটেইলস,Category Details,Taxonomy / Content,/category/<slug>,/category/sample-article
+4,public,সার্চ রেজাল্ট,Search Results,Search,/search,/search
+5,public,জনপ্রিয়,Popular,Discovery / Analytics,/popular,/popular
+6,public,ফ্রি,Free,Content,/free,/free
+7,public,ভিডিও,Videos,Video / Discovery,/videos,/videos
+8,public,আর্টিকেল ডিটেইলস,Article Details,Content / Social,/article/<slug>,/article/sample-article
+9,public,ভিডিও ডিটেইলস,Video Details,Video / Social,/video/<slug>,/video/sample-article
+10,public,ক্রিয়েটর প্রোফাইল,Creator Profile,Profile / Creator,/creator/<username>,/creator/sample-creator
+11,public,ক্রিয়েটর আর্টিকেল,Creator Articles,Creator / Content,/creator/<username>/articles,/creator/sample-creator/articles
+12,public,ক্রিয়েটর ভিডিও,Creator Videos,Creator / Video,/creator/<username>/videos,/creator/sample-creator/videos
+13,public,লগইন,Login,Identity,/login,/login
+14,public,সাইন আপ,Sign Up,Identity,/signup,/signup
+15,public,নাম সেটআপ,Name Setup,Identity / Profile,/name-setup,/name-setup
+16,public,OTP যাচাই,OTP Verification,Identity,/verify-otp,/verify-otp
+17,public,পাসওয়ার্ড ভুলে গেছেন,Forgot Password,Identity,/forgot-password,/forgot-password
+18,public,নতুন পাসওয়ার্ড,Reset Password,Identity,/reset-password,/reset-password
+19,public,আমাদের সম্পর্কে,About Us,CMS / Static Pages,/about,/about
+20,public,যোগাযোগ,Contact Us,Support,/contact,/contact
+21,public,গোপনীয়তা নীতি,Privacy Policy,CMS / Static Pages,/privacy,/privacy
+22,public,ব্যবহারের শর্ত,Terms & Conditions,CMS / Static Pages,/terms,/terms
+23,public,কমিউনিটি গাইডলাইন,Community Guidelines,CMS / Static Pages,/community-guidelines,/community-guidelines
+24,public,404 পেজ,404 Not Found,Frontend / Routing,/404,/404
+25,public,সহায়তা,Help & Support,Support,/help,/help
+26,user,আমার প্রোফাইল,My Profile,Profile,/me,/me
+27,user,প্রোফাইল সম্পাদনা,Edit Profile,Profile / Media,/me/edit,/me/edit
+28,user,পড়ার ইতিহাস,Reading History,Library,/me/history,/me/history
+29,user,সেভ করা আর্টিকেল,Saved Articles,Library,/me/saved,/me/saved
+30,user,অফলাইনে সংরক্ষিত লেখা,Downloaded Articles,Library / Offline,/me/downloads,/me/downloads
+31,user,আমার কমেন্ট,My Comments,Social,/me/comments,/me/comments
+32,user,নোটিফিকেশন,Notifications,Notification,/me/notifications,/me/notifications
+33,user,অ্যাকাউন্ট সেটিংস,Account Settings,Identity / Profile,/me/settings,/me/settings
+34,user,ইমেইল পরিবর্তন,Change Email,Identity,/me/change-email,/me/change-email
+35,user,পাসওয়ার্ড পরিবর্তন,Change Password,Identity,/me/change-password,/me/change-password
+36,user,গোপনীয়তা সেটিংস,Privacy Settings,Profile / Privacy,/me/privacy,/me/privacy
+37,user,আমার রেটিং,My Ratings,Social,/me/ratings,/me/ratings
+38,user,অ্যাকাউন্ট মুছে ফেলা,Delete Account,Identity / Privacy,/me/delete-account,/me/delete-account
+39,creator,ক্রিয়েটর ড্যাশবোর্ড,Creator Dashboard,Creator Studio,/creator/dashboard,/creator/dashboard
+40,creator,আর্টিকেল এডিটর,Article Editor,Content / Media,/creator/article-editor,/creator/article-editor
+41,creator,আমার আর্টিকেল,My Articles,Creator Studio / Content,/creator/articles,/creator/articles
+42,creator,আর্টিকেল অ্যানালিটিক্স,Article Analytics,Analytics,/creator/article-analytics,/creator/article-analytics
+43,creator,ভিডিও আপলোড,Video Upload,Video / Media,/creator/video-upload,/creator/video-upload
+44,creator,আমার ভিডিও,My Videos,Creator Studio / Video,/creator/videos,/creator/videos
+45,creator,ভিডিও অ্যানালিটিক্স,Video Analytics,Analytics,/creator/video-analytics,/creator/video-analytics
+46,creator,ক্রিয়েটর প্রোফাইল কাস্টমাইজ,Creator Customization,Profile / Media,/creator/customize,/creator/customize
+47,admin,অ্যাডমিন ড্যাশবোর্ড,Admin Dashboard,Admin / Analytics,/admin,/admin
+48,admin,ট্রাফিক অ্যানালিটিক্স,Traffic Analytics,Analytics,/admin/analytics/traffic,/admin/analytics/traffic
+49,admin,ইউজার অ্যানালিটিক্স,User Analytics,Analytics / Identity,/admin/analytics/users,/admin/analytics/users
+50,admin,সার্চ অ্যানালিটিক্স,Search Analytics,Analytics / Search,/admin/analytics/search,/admin/analytics/search
+51,admin,কনটেন্ট অ্যানালিটিক্স,Content Analytics,Analytics / Content,/admin/analytics/content,/admin/analytics/content
+52,admin,সব ব্যবহারকারী,All Users,Admin / Identity,/admin/users,/admin/users
+53,admin,ব্যবহারকারীর বিস্তারিত,User Details,Admin / Identity,/admin/users/<int:user_id>,/admin/users/1
+54,admin,রোল ও অনুমতি,Roles & Permissions,Authorization,/admin/roles,/admin/roles
+55,admin,ইউজার মডারেশন,User Moderation,Moderation,/admin/user-moderation,/admin/user-moderation
+56,admin,আর্টিকেল ম্যানেজমেন্ট,Article Management,Admin / Content,/admin/articles,/admin/articles
+57,admin,অ্যাডমিন আর্টিকেল এডিটর,Admin Article Editor,Content,/admin/article-editor,/admin/article-editor
+58,admin,ভিডিও ম্যানেজমেন্ট,Video Management,Admin / Video,/admin/videos,/admin/videos
+59,admin,ভিডিও এডিটর,Video Editor,Video,/admin/video-editor,/admin/video-editor
+60,admin,কমেন্ট ম্যানেজমেন্ট,Comment Management,Social / Moderation,/admin/comments,/admin/comments
+61,admin,কনটেন্ট মডারেশন,Content Moderation,Moderation,/admin/moderation,/admin/moderation
+62,admin,রিপোর্ট ম্যানেজমেন্ট,Reports Management,Moderation,/admin/reports,/admin/reports
+63,admin,ক্যাটাগরি ম্যানেজমেন্ট,Category Management,Taxonomy,/admin/categories,/admin/categories
+64,admin,ক্যাটাগরি এডিটর,Category Editor,Taxonomy,/admin/category-editor,/admin/category-editor
+65,admin,ট্যাগ ম্যানেজমেন্ট,Tag Management,Taxonomy,/admin/tags,/admin/tags
+66,admin,ব্যানার ম্যানেজার,Banner Manager,CMS / Homepage,/admin/banners,/admin/banners
+67,admin,হোমপেজ বিল্ডার,Homepage Builder,CMS / Homepage,/admin/homepage-builder,/admin/homepage-builder
+68,admin,নেভিগেশন ম্যানেজার,Navigation Manager,CMS / Navigation,/admin/navigation,/admin/navigation
+69,admin,ফুটার বিল্ডার,Footer Builder,CMS / Footer,/admin/footer,/admin/footer
+70,admin,স্ট্যাটিক পেজ বিল্ডার,Static Page Builder,CMS / Pages,/admin/static-pages,/admin/static-pages
+71,admin,মিডিয়া লাইব্রেরি,Media Library,Media,/admin/media,/admin/media
+72,admin,গ্লোবাল SEO সেটিংস,Global SEO Settings,SEO,/admin/seo,/admin/seo
+73,admin,কনটেন্ট SEO ম্যানেজার,Content SEO Manager,SEO / Content,/admin/content-seo,/admin/content-seo
+74,admin,সাইটম্যাপ ও ইনডেক্সিং,Sitemap & Indexing,SEO / Jobs,/admin/sitemap,/admin/sitemap
+75,admin,সার্চ ইঞ্জিন ম্যানেজার,Search Engine Manager,Search / Integrations,/admin/search-engine,/admin/search-engine
+76,admin,AI মডেল ম্যানেজার,AI Model Manager,Search / Model Runtime,/admin/ai-models,/admin/ai-models
+77,admin,সার্চ মনিটরিং,Search Monitoring,Search / Observability,/admin/search-monitoring,/admin/search-monitoring
+78,admin,ইমেইল ও SMTP সেটিংস,Email & SMTP Settings,Integrations / Email,/admin/email,/admin/email
+79,admin,ইমেইল টেমপ্লেট ম্যানেজার,Email Template Manager,Integrations / Email,/admin/email-templates,/admin/email-templates
+80,admin,Google লগইন সেটিংস,Google OAuth Settings,Integrations / Identity,/admin/google-oauth,/admin/google-oauth
+81,admin,API ইন্টিগ্রেশন,API Integrations,Integrations,/admin/integrations,/admin/integrations
+82,admin,সাধারণ সেটিংস,General Settings,System Settings,/admin/settings,/admin/settings
+83,admin,ব্র্যান্ডিং ও পরিচিতি,Branding & Identity,System / CMS,/admin/branding,/admin/branding
+84,admin,নিরাপত্তা ও অডিট লগ,Security & Audit Logs,Security,/admin/audit-logs,/admin/audit-logs
+85,admin,ব্যাকআপ ও রিস্টোর,Backup & Restore,Operations,/admin/backups,/admin/backups
+86,admin,সিস্টেম স্বাস্থ্য ও মেইনটেন্যান্স,System Health & Maintenance,Operations,/admin/system-health,/admin/system-health
+87,admin,অ্যাডমিন প্রোফাইল,Admin Profile,Admin Account,/admin/profile,/admin/profile
+88,admin,অ্যাডমিন নিরাপত্তা,Admin Security,Security / Admin Account,/admin/security,/admin/security
+89,admin,অ্যাডমিন অ্যাক্টিভিটি,Admin Activity,Audit,/admin/activity,/admin/activity
+90,admin,ডিলিট হওয়া অ্যাকাউন্ট ইমেইল,Deleted Account Emails,Users / Account Recovery,/admin/deleted-accounts,/admin/deleted-accounts
+91,admin,কন্টাক্ট ইনবক্স,Contact Inbox,Support / Communications,/admin/contact-inbox,/admin/contact-inbox
+92,admin,সাব-ক্যাটাগরি ম্যানেজমেন্ট,Subcategory Management,Categories / Taxonomy,/admin/subcategories,/admin/subcategories
+93,admin,স্টাফ ও পেজ অ্যাক্সেস,Staff Access Control,Security / Delegated Access,/admin/staff-access,/admin/staff-access

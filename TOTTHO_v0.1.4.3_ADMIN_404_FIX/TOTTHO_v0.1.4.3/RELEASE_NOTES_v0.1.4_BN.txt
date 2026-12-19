@@ -1,0 +1,49 @@
+TOTTHO v0.1.4 — Language, Media, Homepage & Feed Update
+
+এই Build-এ v0.1.3.1-এর 89টি page template ও বিদ্যমান modular structure বজায় রেখে নিচের পরিবর্তনগুলো যুক্ত হয়েছে:
+
+১. বাংলা / English ভাষা পছন্দ
+- প্রথমবার সাইট খুললে বাংলা এবং English—দুটি বাটনের মাধ্যমে ভাষা বেছে নিতে হয়।
+- পছন্দ এক বছরের cookie-তে সংরক্ষিত থাকে; পরেরবার একই ভাষা ডিফল্ট হয়।
+- Public header এবং workspace topbar-এর ডান পাশে ভাষা পরিবর্তনের selector আছে।
+- নির্বাচিত ভাষার বিপরীত ভাষায় লেখা article title, excerpt, article body, video title ও description আলাদা translation cache-এ রাখা হয়। Original post database-এ অপরিবর্তিত থাকে।
+- Translation চালু করতে Admin Integration পেজে Google Cloud Translation অথবা LibreTranslate provider নির্বাচন এবং সংশ্লিষ্ট API key / endpoint configure করতে হবে। Provider credentials ছাড়া automatic translation অনুবাদ তৈরি করতে পারে না; সে ক্ষেত্রে মূল লেখা দেখা যাবে।
+
+২. Logo / Banner crop এবং upload
+- Admin Branding পেজে Logo এবং Site Banner আলাদা upload control।
+- ছবি upload করার আগে crop, zoom, drag/move, rotate এবং aspect ratio পরিবর্তন করা যায়।
+- Logo PNG transparency ধরে রাখে; banner আলাদা media ID হিসেবে সংরক্ষিত হয় এবং homepage-এর উপরে দেখা যায়।
+- User, Creator ও Admin profile avatar এবং cover/banner-এ একই crop uploader যুক্ত।
+- Media Library upload control-এ “আপলোড” বাটন ব্যবহার করা হয়েছে; native file chooser button আর সরাসরি দেখানো হয় না।
+
+৩. Footer Social Links
+- youtube.com, youtu.be, facebook.com, instagram.com, tiktok.com, x.com, linkedin.com, telegram, WhatsApp, Pinterest, GitHub, Discord এবং generic website domain দেখে platform শনাক্ত করা হয়।
+- Platform অনুযায়ী local SVG icon দেখানো হয়; icon-এ click করলে saved external URL নতুন tab-এ খোলে।
+- URL scheme না দিলে HTTPS স্বয়ংক্রিয়ভাবে যোগ হয়; অনিরাপদ/অবৈধ URL বাতিল করা হয়।
+
+৪. Media Library Delete
+- Media asset delete করার আগে পরিচিত content-media, profile avatar/cover, site logo/banner এবং article block reference detach/update করা হয়। তারপর DB record ও upload file সরানো হয়।
+
+৫. Homepage Section Builder
+- প্রতিটি section-এ title এবং content source বাছাই করা যায়: latest articles, popular articles, videos অথবা নির্দিষ্ট category।
+- Section-এ ৮টি card দেখায়: desktop-এ ৪টি করে দুই row। Heading-এর পাশে “সব দেখুন”; ২ row-এর পরে “আরো দেখুন” বাটন।
+
+৬. Progressive / Infinite Loading
+- Article, video, category, creator listing এবং creator profile-এর লম্বা feed-এ প্রথমে ৮টি করে item দেখায়। ব্যবহারকারী নিচে গেলে IntersectionObserver-এর মাধ্যমে পরের item batch API pagination-এ আসে।
+- Search result-এর article ও video feed আলাদা ভাবে পরবর্তী batch লোড করে।
+
+৭. Project setup ও folder structure
+- Windows setup wrapper সরল করা হয়েছে; setup.bat PowerShell setup script চালায়।
+- Media upload purpose অনুযায়ী general, site, profiles ইত্যাদি subfolder-এ রাখা হয়; translation cache, export/import, log ও temporary data-এর জন্যও আলাদা directory রাখা হয়েছে। App startup-এ প্রয়োজনীয় directory স্বয়ংক্রিয়ভাবে তৈরি হয়।
+
+গুরুত্বপূর্ণ সীমাবদ্ধতা
+- Automatic translation-এর জন্য provider API / server endpoint ও প্রয়োজনীয় credentials Admin-এ দিতে হবে। এই Build-এ provider credential দেওয়া নেই।
+- Google Cloud Translation-এর জন্য Google Cloud project-এ Translation API চালু করে API key দিতে হবে। LibreTranslate-এর জন্য একটি reachable /translate endpoint দিতে হবে; নির্দিষ্ট deployment-এ API key লাগতে পারে।
+- Hosting-এ production domain ও HTTPS configure করতে হবে।
+
+QA
+- Python compileall: PASSED
+- Node.js JavaScript syntax check: PASSED
+- scripts/check_project.py: PASSED (89 routes, SQLite schema, Jinja syntax, local assets, no remote frontend assets)
+- pytest: 5 passed; Flask-based browser/API tests 2 skipped because Flask is not installed in the packaging container. Package dependency installation could not be verified here because package index network access was unavailable.
+- Windows PowerShell setup script source has been added, but cannot be executed in this Linux packaging environment. Run setup.bat on Windows to install dependencies and perform live runtime testing before production launch.

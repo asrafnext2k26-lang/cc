@@ -1,0 +1,19 @@
+TOTTHO v0.1.5.1 — PATCH ব্যবহার করার নিয়ম
+
+এই ZIP একটি CODE-ONLY UPDATE PATCH। এটি আলাদা করে চালানো যাবে না এবং এতে requirements.txt বা run.py থাকার কথা নয়।
+
+সঠিক নিয়ম:
+1. তোমার আগের সম্পূর্ণ TOTTHO project folder খুঁজে বের করো। যে ফোল্ডারের ভেতরে run.py এবং requirements.txt আছে, সেটিই project root।
+2. এই ZIP আলাদা একটি নতুন ফোল্ডারে Extract করো।
+3. Extract করা PATCH ফোল্ডারের ভেতরের সব ফাইল ও ফোল্ডার কপি করে আগের সম্পূর্ণ TOTTHO project root-এ Paste করো। Windows যে Replace/Merge করতে বলবে, code ফাইলগুলো Replace করো।
+4. পুরোনো project root-এর instance, .env, .venv, uploads, database বা secret.key কখনো Delete/Replace করবে না। PATCH ZIP-এ এগুলো নেই।
+5. এবার PowerShell-এ আগের সম্পূর্ণ project root-এ গিয়ে চালাও:
+   .\setup.bat
+6. Setup শেষ হলে চালাও:
+   .\start.bat
+
+যাচাই:
+Project root-এ run.py এবং requirements.txt দুটোই থাকতে হবে।
+
+গুরুত্বপূর্ণ:
+PATCH ফোল্ডারের ভেতরে setup.bat চালালে এখন পরিষ্কার STOP মেসেজ দেখাবে। এই ZIP পূর্ণ সাইটের Installer নয়।

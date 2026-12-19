@@ -1,0 +1,4 @@
+<article class="video-card">
+  <a class="video-thumb" href="{{ item.url }}"><img src="{{ item.cover_url or url_for('static', filename='image/video-placeholder.svg') }}" alt="{{ item.title }}" loading="lazy"><span class="play-badge">▶</span></a>
+  <div class="video-card-body"><h3><a href="{{ item.url }}">{{ item.title }}</a></h3><p>{{ item.description }}</p><div class="card-meta"><a href="{{ item.creator_url }}">{{ item.display_name or 'Creator' }}</a><span>{{ item.view_count or 0 }} ভিউ</span></div></div>
+</article>

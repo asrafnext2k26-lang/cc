@@ -1,0 +1,9 @@
+<article class="article-card">
+  <a class="article-thumb" href="{{ item.url }}"><img src="{{ item.cover_url or url_for('static', filename='image/article-placeholder.svg') }}" alt="{{ item.title }}" loading="lazy"></a>
+  <div class="article-card-body">
+    <div class="card-kicker">{{ item.category_name or 'TOTTHO' }}</div>
+    <h2><a href="{{ item.url }}">{{ item.title }}</a></h2>
+    <p class="article-excerpt">{{ item.excerpt or 'এই বিষয়ে আরও জানতে বিস্তারিত লেখাটি পড়ুন।' }}</p>
+    <div class="card-meta"><a href="{{ item.creator_url }}">{{ item.display_name or 'TOTTHO Creator' }}</a><span>{{ item.view_count or 0 }} ভিউ</span><span>{{ item.published_at or item.created_at }}</span></div>
+  </div>
+</article>

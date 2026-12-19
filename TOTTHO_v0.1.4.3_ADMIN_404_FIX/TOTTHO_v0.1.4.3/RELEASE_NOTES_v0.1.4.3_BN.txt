@@ -1,0 +1,15 @@
+TOTTHO v0.1.4.3 — Admin Route & Error Page Fix
+
+এই আপডেটে:
+- 403/404 Error Page-এ data/page context না থাকলেও Base Template নিরাপদ fallback ব্যবহার করে।
+- অজানা URL-এ এখন আসল 404 পেজ দেখাবে; 404 handler নিজে Jinja UndefinedError তৈরি করবে না।
+- Admin bootstrap route-এ IPv4, IPv6 এবং IPv4-mapped IPv6 loopback address সঠিকভাবে শনাক্ত করা হয়।
+- Admin route ও 404 পেজের জন্য regression tests যোগ করা হয়েছে।
+
+ব্যবহার:
+1. ZIP নতুন ফোল্ডারে Extract করুন।
+2. পুরোনো instance/tottho.db, instance/admin_route.txt, instance/secret.key, instance/uploads এবং .env থাকলে সেগুলো ব্যাকআপসহ নতুন প্রজেক্টে কপি করুন।
+3. .venv নতুন করে তৈরি করুন; পুরোনো .venv কপি করবেন না।
+4. setup.bat তারপর start.bat চালান।
+
+দ্রষ্টব্য: পুরোনো instance/admin_route.txt কপি না করলে Admin URL নতুন করে তৈরি হবে। পুরোনো ফাইল কপি করলে আগের Admin URL অক্ষত থাকবে।

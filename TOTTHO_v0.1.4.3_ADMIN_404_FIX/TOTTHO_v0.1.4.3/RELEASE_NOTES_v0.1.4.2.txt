@@ -1,0 +1,7 @@
+TOTTHO v0.1.4.2 - Windows Launcher Fix
+
+- Replaced the CMD-based server startup logic with a small ASCII-only start.bat wrapper.
+- Moved startup checks and server execution to scripts/start.ps1.
+- Removed non-ASCII text from create_admin.bat and start_windows.bat to avoid CMD parsing issues on Windows code pages.
+- Startup checks the project virtual environment and installs requirements only if the required packages are missing.
+- The existing application code, database and user data format are unchanged by this launcher-only update.
